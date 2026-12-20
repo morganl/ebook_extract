@@ -1,0 +1,39 @@
+# book2text 配置文件。所有键均可省略，默认值见 book2text/config.py。
+
+text_layer:
+  # 文本层可用的最低门槛：去空白后字符数 + 合法字符占比
+  min_chars: 60
+  good_char_ratio: 0.85
+
+ocr:
+  enabled: true
+  dpi: 300                # 扫描页渲染分辨率（页面单位是 point 时）
+  max_side_px: 4000       # 渲染长边上限，防止超大页面/PDF 页面单位异常时爆内存
+  use_source_res: true    # 整页就是一张图时，按原图像素渲染，不做无谓放大
+  flag_below_score: 0.65  # 平均置信度低于此值会在审计日志中标记
+
+crops:
+  dpi: 220                # 插图/表格截图分辨率
+  padding: 4              # 截图边距（point）
+  min_area_ratio: 0.008   # 小于页面 0.8% 的图块忽略
+  max_area_ratio: 0.90    # 接近整页的图块视为背景/扫描底图，忽略
+
+tables:
+  native_detect: true     # 文字层 PDF 用 PyMuPDF 表格检测
+  save_csv: true          # 除截图外，另存一份可搜索的 CSV
+
+figures:
+  detect_uncaptioned: true
+  edge_threshold: 0.035   # 无题注图块的边缘密度阈值（扫描页）
+
+layout:
+  drop_headers_footers: true
+  band_ratio: 0.08        # 页眉/页脚带高度占比（输出阶段至少按 0.12 处理）
+  repeat_ratio: 0.30      # 文本在超过该比例页面重复出现即判为页眉/页脚
+  merge_paragraphs: true  # 合并跨页被截断的段落
+
+output:
+  formats: [md, txt, docx]
+  docx_font: 宋体
+  docx_size: 11
+  docx_image_max_width_in: 5.8
